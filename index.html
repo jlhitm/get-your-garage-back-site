@@ -1461,6 +1461,7 @@
                 alert('Please fill in your name and phone number.');
                 return;
             }
+            var _d = formState.phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); if (_d.length !== 10) { alert('Please double-check your phone number. It should be 10 digits, like 512-555-1234.'); return; }
 
             var submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
