@@ -1387,6 +1387,23 @@
         formState.utm_source = urlParams.get('utm_source') || '';
         formState.utm_campaign = urlParams.get('utm_campaign') || '';
         formState.utm_content = urlParams.get('utm_content') || '';
+        formState.utm_medium = urlParams.get('utm_medium') || '';
+
+        // Where the visitor came from (nothing visible changes): first referrer + first URL of this tab.
+        // Same keys the garage page already sends (referrer, landing_path).
+        try {
+            var _firstRef = sessionStorage.getItem('gygb_first_ref');
+            if (_firstRef === null) {
+                _firstRef = document.referrer || '';
+                sessionStorage.setItem('gygb_first_ref', _firstRef);
+                sessionStorage.setItem('gygb_first_path', window.location.pathname + window.location.search);
+            }
+            formState.referrer = _firstRef;
+            formState.landing_path = sessionStorage.getItem('gygb_first_path') || (window.location.pathname + window.location.search);
+        } catch (e) {
+            formState.referrer = document.referrer || '';
+            formState.landing_path = window.location.pathname + window.location.search;
+        }
 
         // Rotate attention bar based on utm_content (neighborhood)
         const neighborhoodMap = {
