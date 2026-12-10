@@ -4,6 +4,9 @@
 /parents-house   /parents-house.html   200
 /house-list   /house-list.html   200
 /garage-cleanout-austin   /garage-cleanout-austin.html   200
+/gift   /gift.html   200
+/gift-family   /gift-family.html   200
+/gift-him   /gift-him.html   200
 # GetTheHouseCleared.com (the estate line's printed domain) lands on the estate page once its DNS points at this Netlify site
 # Two-step guide (Nov 23 2026): the short GTHC link in the lead text. Must sit above the wildcard rules.
 https://getthehousecleared.com/moms-house      https://getyourgarageback.co/moms-house  301!
