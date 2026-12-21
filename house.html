@@ -29,7 +29,12 @@ a.btn{display:block;text-align:center;background:#1b4332;color:#fff;font:700 20p
 <p>If there is a house to clear, we inventory it first. You see three numbers in writing before any work starts:</p>
 <ul><li>the price, by the trailer load</li><li>any resale credit we agree on for things we can sell</li><li>your balance</li></ul>
 <p>Some homes have no credit, and we will tell you so.</p>
-<a class="btn" onclick="if(window.fbq)fbq('track','Contact')" href="sms:+15128773275?&body=CLEAR150%20">Text CLEAR150 to (512) 877-3275</a>
+<a class="btn" id="txt" onclick="if(window.fbq)fbq('track','Contact')" href="sms:+15128773275?&body=CLEAR150%20">Text CLEAR150 to (512) 877-3275</a>
+<p class="small">CLEAR150 is only a code so your text reaches the house crew. It is not a discount or a price.</p>
+<script>
+/* Visitors who did not arrive from the ad (a handout, a shared link) send "CLEAR150 card", so the two can be told apart. Same code on the page either way. */
+if(!/[?&]utm_source=meta/.test(location.search)){document.getElementById('txt').href='sms:+15128773275?&body=CLEAR150%20card%20';}
+</script>
 <p class="small">Add the town and your deadline. Three wide room photos help. No people or paperwork in the photos, please. Jordan answers these himself.</p>
 <p class="small">Get The House Cleared is the whole-house crew from Get Your Garage Back.</p>
 </main></body></html>
